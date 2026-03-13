@@ -1,0 +1,62 @@
+<section id="tools" class="tools-section page-panel is-hidden" data-view-panel="tools">
+    <div class="section-header">
+        <h2><i class="fas fa-screwdriver-wrench"></i> Smart Farm Tools</h2>
+    </div>
+    <div class="tools-grid">
+        <article class="card tool-card">
+            <h4>Fertilizer Calculator</h4>
+            <div class="tool-form-grid">
+                <label>Crop
+                    <select id="fertCropSelect" class="history-select">
+                        <option value="tomato">Tomato</option>
+                        <option value="potato">Potato</option>
+                        <option value="maize">Maize</option>
+                        <option value="apple">Apple</option>
+                    </select>
+                </label>
+                <label>Trees / plants
+                    <input id="fertTreeCount" type="number" min="1" value="10" class="history-select">
+                </label>
+            </div>
+            <button type="button" class="btn btn-secondary" id="calcFertilizerBtn">Calculate</button>
+            <div id="fertilizerResult" class="tool-result muted">Set values and click calculate.</div>
+        </article>
+
+        <article class="card tool-card">
+            <h4>Pesticide Calculator</h4>
+            <div class="tool-form-grid">
+                <label>Area (acre)
+                    <input id="pestAreaInput" type="number" step="0.1" min="0.1" value="1" class="history-select">
+                </label>
+                <label>Dosage (ml/acre)
+                    <input id="pestDoseInput" type="number" min="1" value="250" class="history-select">
+                </label>
+                <label>Pump size (L)
+                    <input id="pestPumpInput" type="number" min="1" value="20" class="history-select">
+                </label>
+                <label>Water (L/acre)
+                    <input id="pestWaterInput" type="number" min="1" value="200" class="history-select">
+                </label>
+            </div>
+            <button type="button" class="btn btn-secondary" id="calcPesticideBtn">Calculate</button>
+            <div id="pesticideResult" class="tool-result muted">Set values and click calculate.</div>
+        </article>
+
+        <article class="card tool-card">
+            <h4>Farming Calculator</h4>
+            <div class="tool-form-grid">
+                <label>Expenses (INR)
+                    <input id="farmExpenseInput" type="number" min="0" value="0" class="history-select">
+                </label>
+                <label>Expected yield (kg)
+                    <input id="farmYieldInput" type="number" min="1" value="1000" class="history-select">
+                </label>
+                <label>Selling price (INR/kg)
+                    <input id="farmPriceInput" type="number" min="1" value="20" class="history-select">
+                </label>
+            </div>
+            <button type="button" class="btn btn-secondary" id="calcFarmingBtn">Calculate</button>
+            <div id="farmingResult" class="tool-result muted">Set values and click calculate.</div>
+        </article>
+    </div>
+</section>

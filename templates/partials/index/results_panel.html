@@ -1,0 +1,162 @@
+{% if error %}
+<div class="alert alert-error page-panel" data-view-panel="detection">
+    <i class="fas fa-exclamation-circle"></i>
+    <span>{{ error }}</span>
+</div>
+{% endif %}
+
+{% if orig_path %}
+<div class="results-section page-panel" data-view-panel="detection">
+    <div class="section-header">
+        <h2><i class="fas fa-chart-bar"></i> Detection Results</h2>
+    </div>
+
+    <div class="results-grid">
+        <div class="card">
+            <div class="card-header">
+                <h4>Detected Objects</h4>
+            </div>
+            <div class="image-container">
+                <img src="{{ orig_path }}" class="result-image" alt="Detection result">
+            </div>
+        </div>
+
+        {% if heatmap %}
+        <div class="card">
+            <div class="card-header">
+                <h4>Disease Heatmap</h4>
+            </div>
+            <div class="image-container">
+                <img src="{{ heatmap }}" class="result-image" alt="Heatmap">
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if disease %}
+    <div class="card diagnosis-card">
+        <div class="diagnosis-header">
+            <div class="diagnosis-title">
+                <h3><i class="fas fa-virus"></i> Disease Diagnosis</h3>
+                <span class="badge badge-{{ severity|lower }}">
+                    {% if severity == "None" %}{{ severity_display or "Healthy" }}{% else %}{{ severity_display or severity }} Severity{% endif %}
+                </span>
+            </div>
+        </div>
+
+        <div class="diagnosis-grid">
+            <div class="diagnosis-item">
+                <div class="diagnosis-label">Detected Disease</div>
+                <div class="diagnosis-value disease-name">{{ disease }}</div>
+            </div>
+
+            <div class="diagnosis-item">
+                <div class="diagnosis-label">Confidence Score</div>
+                <div class="diagnosis-value">
+                    <div class="confidence-display">
+                        <span class="confidence-percentage">{{ (confidence * 100)|int }}%</span>
+                        <div class="progress-bar">
+                            {% set bar_color = '#10b981' if confidence >= 0.8 else '#f59e0b' if confidence >= 0.6 else '#ef4444' %}
+                            <div class="progress-fill" style="width: {{ confidence * 100 }}%; background-color: {{ bar_color }};"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="diagnosis-item">
+                <div class="diagnosis-label">Severity Level</div>
+                <div class="diagnosis-value">
+                    <span class="severity-indicator severity-{{ severity|lower }}">
+                        {% if severity == "High" %}<i class="fas fa-fire"></i>{% elif severity == "Moderate" %}<i class="fas fa-exclamation"></i>{% else %}<i class="fas fa-check"></i>{% endif %}
+                        {{ severity_display or severity }}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="treatment-item">
+            <div class="treatment-header">
+                <i class="fas fa-info-circle"></i>
+                <h4>Advisory Note</h4>
+            </div>
+            <p class="treatment-text muted">
+                Severity is an AI estimate based on the detected class, confidence, and visible leaf damage patterns.
+                If the result looks inconsistent with the actual leaf condition, verify manually or consult an agronomy expert.
+            </p>
+        </div>
+
+        {% if temperature_c is not none or location_name or risk_reason %}
+        <div class="treatment-item">
+            <div class="treatment-header">
+                <i class="fas fa-globe"></i>
+                <h4>Environmental Context</h4>
+            </div>
+            <p class="treatment-text">
+                {% if location_name %}<strong>Location:</strong> {{ location_name }}<br>{% endif %}
+                {% if temperature_c is not none %}<strong>Temperature:</strong> {{ "%.1f"|format(temperature_c) }} C<br>{% endif %}
+                {% if humidity_pct is not none %}<strong>Humidity:</strong> {{ "%.0f"|format(humidity_pct) }}%<br>{% endif %}
+                {% if precipitation_mm is not none %}<strong>Precipitation:</strong> {{ "%.1f"|format(precipitation_mm) }} mm<br>{% endif %}
+                {% if environmental_risk_index is not none %}<strong>Environmental Risk Index:</strong> {{ "%.0f"|format(environmental_risk_index) }}/100<br>{% endif %}
+                {% if risk_reason %}<strong>Risk Note:</strong> {{ risk_reason }}{% endif %}
+            </p>
+        </div>
+        {% endif %}
+
+        <div class="treatment-section">
+            <div class="treatment-item">
+                <div class="treatment-header">
+                    <i class="fas fa-sticky-note"></i>
+                    <h4>Description & Cause</h4>
+                </div>
+                <p class="treatment-text">{{ cause }}</p>
+            </div>
+
+            <div class="treatment-item">
+                <div class="treatment-header">
+                    <i class="fas fa-pills"></i>
+                    <h4>Treatment Recommendations</h4>
+                </div>
+                <p class="treatment-text">{{ treatment }}</p>
+            </div>
+
+            <div class="treatment-item">
+                <div class="treatment-header">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>Prevention Strategies</h4>
+                </div>
+                <p class="treatment-text">{{ prevention }}</p>
+            </div>
+        </div>
+
+        <div class="treatment-item planner-card">
+            <div class="treatment-header">
+                <i class="fas fa-calendar-check"></i>
+                <h4>7-Day Treatment Planner</h4>
+            </div>
+            <div id="planList" class="plan-list">
+                <p class="muted">Generate your action plan for this diagnosis.</p>
+            </div>
+            <div class="action-buttons">
+                <button type="button" id="generatePlanBtn" class="btn btn-secondary">
+                    <i class="fas fa-magic"></i> Generate Plan
+                </button>
+                <button type="button" id="downloadPlanBtn" class="btn btn-secondary" style="display:none;">
+                    <i class="fas fa-download"></i> Download Plan
+                </button>
+            </div>
+        </div>
+
+        {% if report_path %}
+        <div class="action-buttons">
+            <a href="{{ report_path }}" target="_blank" class="btn btn-secondary">
+                <i class="fas fa-file-pdf"></i> Download PDF Report
+            </a>
+            <button type="button" onclick="window.print()" class="btn btn-secondary">
+                <i class="fas fa-print"></i> Print Results
+            </button>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endif %}

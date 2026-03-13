@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlantAI - Crop Disease Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <i class="fas fa-leaf"></i>
+                <h1>PlantAI</h1>
+            </div>
+            <div class="navbar-menu">
+                <a href="#" class="nav-link active">Detection</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="/requirements" class="nav-link">Requirements</a>
+            </div>
+            <div class="navbar-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero-banner">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h2>Intelligent Crop Disease Detection</h2>
+                <p>Powered by AI & Computer Vision - Get instant disease diagnosis with confidence scores</p>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">25+</span>
+                    <span class="stat-label">Diseases</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">Accuracy</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">&lt;1s</span>
+                    <span class="stat-label">Detection</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+
+        <!-- Sidebar with Detection Methods -->
+        <aside class="sidebar">
+            <div class="detection-methods">
+                <h3>Detection Methods</h3>
+                <div class="method-tabs">
+                    <button class="method-tab active" data-method="upload">
+                        <i class="fas fa-upload"></i>
+                        <span>Upload Image</span>
+                    </button>
+                    <button class="method-tab" data-method="webcam">
+                        <i class="fas fa-camera"></i>
+                        <span>Webcam</span>
+                    </button>
+                    <button class="method-tab" data-method="live">
+                        <i class="fas fa-video"></i>
+                        <span>Live Detection</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="quick-info">
+                <h4>Quick Tips</h4>
+                <ul class="tips-list">
+                    <li><i class="fas fa-check-circle"></i> Clear photo of affected leaf</li>
+                    <li><i class="fas fa-check-circle"></i> Good lighting conditions</li>
+                    <li><i class="fas fa-check-circle"></i> Avoid shadows on the leaf</li>
+                    <li><i class="fas fa-check-circle"></i> Close-up view recommended</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+
+            <!-- Detection Tabs -->
+            <div class="detection-area">
+
+                <!-- Upload Tab -->
+                <div id="upload" class="detection-tab active">
+                    <div class="card input-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-image"></i> Upload Leaf Image</h3>
+                            <p>Select an image from your device or drag and drop</p>
+                        </div>
+                        <form action="/predict" method="post" enctype="multipart/form-data" class="upload-form">
+                            <div class="file-input-wrapper">
+                                <input type="file" name="file" accept="image/*" required id="fileInput" class="file-input">
+                                <label for="fileInput" class="file-label">
+                                    <div class="file-icon">
+                                        <i class="fas fa-cloud-upload-alt"></i>
+                                    </div>
+                                    <div class="file-text">
+                                        <p class="primary-text">Click to upload or drag and drop</p>
+                                        <p class="secondary-text">PNG, JPG, GIF up to 10MB</p>
+                                    </div>
+                                </label>
+                            </div>
+                            <div id="preview-container" style="display:none;">
+                                <img id="preview" class="preview-image" alt="Preview">
+                                <button type="button" class="btn-remove" onclick="removePreview();">
+                                    <i class="fas fa-times"></i> Remove
+                                </button>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-large">
+                                <i class="fas fa-search"></i> Analyze Image
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Webcam Tab -->
+                <div id="webcam" class="detection-tab">
+                    <div class="card input-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-camera"></i> Capture from Webcam</h3>
+                            <p>Take a photo and get instant disease diagnosis</p>
+                        </div>
+                        <div id="webcam-status" class="webcam-status" style="display:none;"></div>
+                        <div class="webcam-container">
+                            <video id="webcamVideo" class="video-feed" autoplay playsinline muted></video>
+                            <div class="webcam-controls">
+                                <button type="button" id="captureBtn" class="btn btn-primary btn-large">
+                                    <i class="fas fa-camera"></i> Capture & Predict
+                                </button>
+                            </div>
+                            <canvas id="webcamCanvas" style="display:none;"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Detection Tab -->
+                <div id="live" class="detection-tab">
+                    <div class="card input-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-video"></i> Live Disease Detection</h3>
+                            <p>Real-time continuous detection from your webcam</p>
+                        </div>
+                        <div id="live-status" class="webcam-status" style="display:none;"></div>
+                        <div class="live-container">
+                            <div class="video-wrapper">
+                                <video id="liveVideo" class="video-feed" autoplay playsinline muted></video>
+                            </div>
+                            <div class="live-controls">
+                                <button type="button" id="startBtn" class="btn btn-success btn-large">
+                                    <i class="fas fa-play"></i> Start Detection
+                                </button>
+                                <button type="button" id="stopBtn" class="btn btn-danger btn-large" style="display:none;">
+                                    <i class="fas fa-stop"></i> Stop Detection
+                                </button>
+                            </div>
+                            <div class="output-wrapper">
+                                <img id="liveOutput" class="output-image" style="display:none;" alt="Detection output">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Error Alert -->
+            {% if error %}
+            <div class="alert alert-error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span>{{ error }}</span>
+            </div>
+            {% endif %}
+
+            <!-- Results Section -->
+            {% if orig_path %}
+            <div class="results-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-bar"></i> Detection Results</h2>
+                </div>
+
+                <!-- Detection Images Grid -->
+                <div class="results-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>Detected Objects</h4>
+                        </div>
+                        <div class="image-container">
+                            <img src="/{{ orig_path }}" class="result-image" alt="Detection result">
+                        </div>
+                    </div>
+
+                    {% if heatmap %}
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>Disease Heatmap</h4>
+                        </div>
+                        <div class="image-container">
+                            <img src="/{{ heatmap }}" class="result-image" alt="Heatmap">
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Diagnosis Card -->
+                {% if disease %}
+                <div class="card diagnosis-card">
+                    <div class="diagnosis-header">
+                        <div class="diagnosis-title">
+                            <h3><i class="fas fa-virus"></i> Disease Diagnosis</h3>
+                            <span class="badge badge-{{ severity|lower }}">{{ severity }} Severity</span>
+                        </div>
+                    </div>
+
+                    <div class="diagnosis-grid">
+                        <!-- Disease Info -->
+                        <div class="diagnosis-item">
+                            <div class="diagnosis-label">Detected Disease</div>
+                            <div class="diagnosis-value disease-name">{{ disease }}</div>
+                        </div>
+
+                        <!-- Confidence -->
+                        <div class="diagnosis-item">
+                            <div class="diagnosis-label">Confidence Score</div>
+                            <div class="diagnosis-value">
+                                <div class="confidence-display">
+                                    <span class="confidence-percentage">{{ (confidence * 100)|int }}%</span>
+                                    <div class="progress-bar">
+                                        {% set bg_color = '#10b981' if confidence >= 0.8 else '#f59e0b' if confidence >= 0.6 else '#ef4444' %}
+                                        <!-- stylelint-disable -->
+                                        <div class="progress-fill" style="width: {{ confidence * 100 }}%; background-color: {{ bg_color }};"></div>
+                                        <!-- stylelint-enable -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Severity -->
+                        <div class="diagnosis-item">
+                            <div class="diagnosis-label">Severity Level</div>
+                            <div class="diagnosis-value">
+                                <span class="severity-indicator severity-{{ severity|lower }}">
+                                    {% if severity == "High" %}<i class="fas fa-fire"></i>{% elif severity == "Moderate" %}<i class="fas fa-exclamation"></i>{% else %}<i class="fas fa-check"></i>{% endif %}
+                                    {{ severity }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Treatment Info -->
+                    <div class="treatment-section">
+                        <div class="treatment-item">
+                            <div class="treatment-header">
+                                <i class="fas fa-sticky-note"></i>
+                                <h4>Description & Cause</h4>
+                            </div>
+                            <p class="treatment-text">{{ cause }}</p>
+                        </div>
+
+                        <div class="treatment-item">
+                            <div class="treatment-header">
+                                <i class="fas fa-pills"></i>
+                                <h4>Treatment Recommendations</h4>
+                            </div>
+                            <p class="treatment-text">{{ treatment }}</p>
+                        </div>
+
+                        <div class="treatment-item">
+                            <div class="treatment-header">
+                                <i class="fas fa-shield-alt"></i>
+                                <h4>Prevention Strategies</h4>
+                            </div>
+                            <p class="treatment-text">{{ prevention }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Download Report -->
+                    {% if report_path %}
+                    <div class="action-buttons">
+                        <a href="/{{ report_path }}" target="_blank" class="btn btn-secondary">
+                            <i class="fas fa-file-pdf"></i> Download PDF Report
+                        </a>
+                        <button type="button" onclick="window.print()" class="btn btn-secondary">
+                            <i class="fas fa-print"></i> Print Results
+                        </button>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+            {% else %}
+
+            <!-- Features Section when no results -->
+            <div id="features" class="features-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-star"></i> Why Choose PlantAI?</h2>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>AI Powered</h4>
+                        <p>Advanced deep learning models trained on thousands of plant images</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <h4>Lightning Fast</h4>
+                        <p>Get results in less than 1 second with real-time processing</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h4>Highly Accurate</h4>
+                        <p>98% accuracy rate for disease detection and classification</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h4>Multi-Method</h4>
+                        <p>Upload images, use webcam, or live detection from any device</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h4>Detailed Analysis</h4>
+                        <p>Comprehensive reports with treatment and prevention guidance</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <h4>PDF Reports</h4>
+                        <p>Generate and download detailed diagnostic reports instantly</p>
+                    </div>
+                </div>
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Right Sidebar - Information Panel -->
+        <aside class="info-sidebar">
+            <div class="info-panel">
+                <h4><i class="fas fa-lightbulb"></i> Pro Tips</h4>
+                <div class="tips-content">
+                    <div class="tip-item">
+                        <span class="tip-icon">📸</span>
+                        <p>Use high-quality images for better accuracy</p>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-icon">☀️</span>
+                        <p>Ensure good natural lighting</p>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-icon">🎯</span>
+                        <p>Focus on the diseased area</p>
+                    </div>
+                    <div class="tip-item">
+                        <span class="tip-icon">📏</span>
+                        <p>Cleaner images = better results</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-panel">
+                <h4><i class="fas fa-info-circle"></i> Supported Crops</h4>
+                <div class="crops-list">
+                    <span class="crop-tag">Apple</span>
+                    <span class="crop-tag">Potato</span>
+                    <span class="crop-tag">Tomato</span>
+                    <span class="crop-tag">Corn</span>
+                    <span class="crop-tag">Grape</span>
+                    <span class="crop-tag">Cherry</span>
+                    <span class="crop-tag">Bell Pepper</span>
+                    <span class="crop-tag">Soybean</span>
+                </div>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <p>&copy; 2026 PlantAI - AI Crop Disease Detection System</p>
+            </div>
+            <div class="footer-links">
+                <a href="/requirements">System Requirements</a>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // ============================================
+        // INITIALIZATION & UTILITIES
+        // ============================================
+
+        function showStatus(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.textContent = message;
+                element.className = `webcam-status ${type}`;
+                element.style.display = 'block';
+            }
+        }
+
+        function removePreview() {
+            document.getElementById('fileInput').value = '';
+            document.getElementById('preview-container').style.display = 'none';
+        }
+
+        // ============================================
+        // NAVBAR TOGGLE
+        // ============================================
+
+        const navbarToggle = document.querySelector('.navbar-toggle');
+        const navbarMenu = document.querySelector('.navbar-menu');
+
+        if (navbarToggle) {
+            navbarToggle.addEventListener('click', function() {
+                navbarMenu.classList.toggle('active');
+            });
+        }
+
+        // ============================================
+        // DETECTION METHOD TABS
+        // ============================================
+
+        document.querySelectorAll('.method-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const method = this.dataset.method;
+
+                // Update active tab
+                document.querySelectorAll('.method-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+
+                // Update detection area
+                document.querySelectorAll('.detection-tab').forEach(t => t.classList.remove('active'));
+                document.getElementById(method).classList.add('active');
+
+                // Initialize webcams when switching to webcam tabs
+                if (method === 'webcam') {
+                    initWebcam();
+                } else if (method === 'live') {
+                    initLiveDetection();
+                }
+            });
+        });
+
+        // ============================================
+        // FILE UPLOAD
+        // ============================================
+
+        const fileInput = document.getElementById("fileInput");
+        const preview = document.getElementById("preview");
+        const previewContainer = document.getElementById("preview-container");
+        const fileLabel = document.querySelector('.file-label');
+
+        if (fileInput) {
+            fileInput.addEventListener('change', () => {
+                const file = fileInput.files[0];
+                if (file) {
+                    preview.src = URL.createObjectURL(file);
+                    previewContainer.style.display = "block";
+                }
+            });
+        }
+
+        if (fileLabel) {
+            fileLabel.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                fileLabel.classList.add('dragover');
+            });
+            fileLabel.addEventListener('dragleave', () => {
+                fileLabel.classList.remove('dragover');
+            });
+            fileLabel.addEventListener('drop', (e) => {
+                e.preventDefault();
+                fileLabel.classList.remove('dragover');
+                fileInput.files = e.dataTransfer.files;
+                const event = new Event('change', {
+                    bubbles: true
+                });
+                fileInput.dispatchEvent(event);
+            });
+        }
+
+        // ============================================
+        // WEBCAM CAPTURE
+        // ============================================
+
+        let webcamStream = null;
+
+        function initWebcam() {
+            const video = document.getElementById("webcamVideo");
+            if (!video) return;
+
+            if (webcamStream) {
+                video.srcObject = webcamStream;
+                return;
+            }
+
+            showStatus('webcam-status', 'Requesting webcam access...', 'info');
+
+            navigator.mediaDevices.getUserMedia({
+                video: {
+                    width: {
+                        ideal: 1280
+                    },
+                    height: {
+                        ideal: 720
+                    },
+                    facingMode: 'user'
+                },
+                audio: false
+            }).then(stream => {
+                webcamStream = stream;
+                video.srcObject = stream;
+                showStatus('webcam-status', '✓ Webcam ready', 'success');
+            }).catch(err => {
+                console.error("Webcam error:", err);
+                showStatus('webcam-status', '✗ Unable to access webcam. Please check permissions.', 'error');
+            });
+        }
+
+        document.getElementById('captureBtn') ? .addEventListener('click', captureImage);
+
+        function captureImage() {
+            const video = document.getElementById("webcamVideo");
+            const canvas = document.getElementById("webcamCanvas");
+
+            if (!video.srcObject) {
+                showStatus('webcam-status', '✗ Webcam not initialized', 'error');
+                return;
+            }
+
+            try {
+                const ctx = canvas.getContext("2d");
+                canvas.width = video.videoWidth || 640;
+                canvas.height = video.videoHeight || 480;
+
+                ctx.drawImage(video, 0, 0);
+                showStatus('webcam-status', 'Processing image...', 'info');
+
+                canvas.toBlob(blob => {
+                    if (!blob) {
+                        showStatus('webcam-status', '✗ Failed to capture image', 'error');
+                        return;
+                    }
+
+                    let formData = new FormData();
+                    formData.append("file", blob, "capture.jpg");
+
+                    fetch("/predict", {
+                            method: "POST",
+                            body: formData
+                        }).then(response => response.text())
+                        .then(html => {
+                            document.open();
+                            document.write(html);
+                            document.close();
+                        })
+                        .catch(err => {
+                            console.error("Prediction error:", err);
+                            showStatus('webcam-status', '✗ Prediction failed: ' + err.message, 'error');
+                        });
+                }, 'image/jpeg', 0.95);
+            } catch (err) {
+                console.error("Capture error:", err);
+                showStatus('webcam-status', '✗ Capture failed: ' + err.message, 'error');
+            }
+        }
+
+        // ============================================
+        // LIVE DETECTION
+        // ============================================
+
+        let liveStream = null;
+        let detectionInterval = null;
+
+        function initLiveDetection() {
+            const video = document.getElementById("liveVideo");
+            if (!video) return;
+
+            if (liveStream) {
+                video.srcObject = liveStream;
+                return;
+            }
+
+            showStatus('live-status', 'Requesting webcam access...', 'info');
+
+            navigator.mediaDevices.getUserMedia({
+                video: {
+                    width: {
+                        ideal: 1280
+                    },
+                    height: {
+                        ideal: 720
+                    },
+                    facingMode: 'user'
+                },
+                audio: false
+            }).then(stream => {
+                liveStream = stream;
+                video.srcObject = stream;
+                showStatus('live-status', '✓ Webcam ready - Click Start Detection', 'success');
+            }).catch(err => {
+                console.error("Live webcam error:", err);
+                showStatus('live-status', '✗ Unable to access webcam. Please check permissions.', 'error');
+            });
+        }
+
+        document.getElementById('startBtn') ? .addEventListener('click', startDetection);
+        document.getElementById('stopBtn') ? .addEventListener('click', startDetection);
+
+        function startDetection() {
+            const video = document.getElementById("liveVideo");
+            const startBtn = document.getElementById('startBtn');
+            const stopBtn = document.getElementById('stopBtn');
+
+            if (!video.srcObject) {
+                showStatus('live-status', '✗ Webcam not initialized', 'error');
+                return;
+            }
+
+            if (detectionInterval) {
+                clearInterval(detectionInterval);
+                detectionInterval = null;
+                startBtn.style.display = 'block';
+                stopBtn.style.display = 'none';
+                showStatus('live-status', 'Detection stopped', 'info');
+                return;
+            }
+
+            startBtn.style.display = 'none';
+            stopBtn.style.display = 'block';
+            showStatus('live-status', '🔴 Live detection running...', 'success');
+
+            detectionInterval = setInterval(() => {
+                const canvas = document.createElement("canvas");
+                const ctx = canvas.getContext("2d");
+
+                canvas.width = video.videoWidth || 640;
+                canvas.height = video.videoHeight || 480;
+                ctx.drawImage(video, 0, 0);
+
+                canvas.toBlob(blob => {
+                    if (!blob) return;
+
+                    let formData = new FormData();
+                    formData.append("file", blob, "frame.jpg");
+
+                    fetch("/detect_video", {
+                        method: "POST",
+                        body: formData
+                    }).then(res => {
+                        if (!res.ok) throw new Error('Detection failed');
+                        return res.blob();
+                    }).then(imageBlob => {
+                        const output = document.getElementById("liveOutput");
+                        output.src = URL.createObjectURL(imageBlob);
+                        output.style.display = "block";
+                    }).catch(err => {
+                        console.error("Detection error:", err);
+                    });
+                }, 'image/jpeg', 0.85);
+            }, 1000);
+        }
+    </script>
+
+</body>
+
+</html>

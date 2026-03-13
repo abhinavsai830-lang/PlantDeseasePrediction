@@ -1,0 +1,120 @@
+<section id="literature" class="literature-section page-panel is-hidden" data-view-panel="literature">
+    <div class="section-header">
+        <h2><i class="fas fa-book-open"></i> Existing AI Apps and Project Contribution</h2>
+    </div>
+
+    <div class="card literature-card">
+        <p class="literature-intro">
+            Many mobile and web applications already use artificial intelligence and computer vision for plant disease diagnosis. Their general workflow is:
+        </p>
+        <div class="workflow-pill">
+            Leaf Image <i class="fas fa-arrow-right"></i> AI Model <i class="fas fa-arrow-right"></i> Disease Detection <i class="fas fa-arrow-right"></i> Recommendation
+        </div>
+        <p class="literature-intro">
+            Farmers capture a leaf image using a smartphone, and the model identifies likely diseases with treatment guidance.
+        </p>
+    </div>
+
+    <div class="literature-grid">
+        <article class="card app-card">
+            <h3>1) Plantix - Crop Disease Detection App</h3>
+            <p class="app-text">A widely used AI farming app for quick symptom analysis.</p>
+            <ul class="app-list">
+                <li>Leaf image upload and AI symptom analysis</li>
+                <li>Disease prediction with treatment and prevention advice</li>
+                <li>Fertilizer guidance and farmer community support</li>
+            </ul>
+        </article>
+
+        <article class="card app-card">
+            <h3>2) PlantVillage Nuru</h3>
+            <p class="app-text">Developed by Pennsylvania State University and FAO.</p>
+            <ul class="app-list">
+                <li>Smartphone-based disease scanning in the field</li>
+                <li>Detects diseases such as cassava mosaic, cassava brown streak, and maize leaf blight</li>
+                <li>Offline capability for low-connectivity rural regions</li>
+            </ul>
+        </article>
+
+        <article class="card app-card">
+            <h3>3) Agrio - Smart Crop Monitoring</h3>
+            <ul class="app-list">
+                <li>AI disease detection and pest alerts</li>
+                <li>Satellite-assisted crop monitoring</li>
+                <li>Crop health tracking for large-scale farms</li>
+            </ul>
+        </article>
+
+        <article class="card app-card">
+            <h3>4) Tumaini App</h3>
+            <ul class="app-list">
+                <li>Disease detection for crops including banana and beans</li>
+                <li>Diagnosis and treatment recommendations</li>
+                <li>Designed for small-scale farmers</li>
+            </ul>
+        </article>
+    </div>
+
+    <div class="card comparison-card">
+        <h3>Comparison with This Project</h3>
+        <div class="comparison-table-wrap">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Existing Apps</th>
+                        <th>Your Project (PlantAI)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Image Upload Detection</td>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>AI Disease Prediction</td>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>Treatment Advice</td>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>Object Localization</td>
+                        <td>Mostly classification only</td>
+                        <td>Yes, YOLO bounding boxes</td>
+                    </tr>
+                    <tr>
+                        <td>Heatmap Visualization</td>
+                        <td>No</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>Webcam Detection</td>
+                        <td>Rare</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td>Downloadable Diagnosis Report</td>
+                        <td>Rare</td>
+                        <td>Yes</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card contribution-card">
+        <h3>Key Contribution</h3>
+        <p>
+            This system extends disease classification by integrating YOLOv8-based localization, heatmap explainability, webcam-based detection, downloadable diagnosis reports, and AI advisory guidance in one unified web platform.
+        </p>
+        <p class="report-sentence">
+            Several AI-based agricultural applications such as Plantix and PlantVillage Nuru assist farmers in detecting plant diseases using image recognition techniques. However, most of these systems focus mainly on disease classification. The proposed system
+            enhances this approach by incorporating YOLOv8-based object detection, heatmap visualization, and AI crop advisory features in a unified web-based platform.
+        </p>
+    </div>
+</section>

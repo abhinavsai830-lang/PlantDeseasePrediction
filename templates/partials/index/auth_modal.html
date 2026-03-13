@@ -1,0 +1,118 @@
+<div class="auth-modal-backdrop" id="authModalBackdrop" aria-hidden="true">
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+        <section class="auth-form-panel">
+            <div class="auth-modal-topbar">
+                <button type="button" class="auth-close" id="authCloseBtn" aria-label="Close login dialog">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="auth-top-title">Log in or sign up</div>
+                <div class="auth-top-spacer" aria-hidden="true"></div>
+            </div>
+            <div class="auth-modal-body">
+                <div class="auth-brand-row">
+                    <div class="auth-brand-mark">
+                        <i class="fas fa-leaf"></i>
+                        <span>PlantAI</span>
+                    </div>
+                </div>
+                <div class="auth-modal-header">
+                    <h2 id="authModalTitle">Welcome to PlantAI</h2>
+                    <p>Sign in to save scan history, track treatments, and continue across devices.</p>
+                </div>
+                <div class="auth-status" id="authStatus" style="display:none;"></div>
+
+                <div class="auth-panel-grid" id="authGuestPanel" {% if auth_user %}style="display:none;"{% endif %}>
+                    <div class="auth-method-card">
+                        <div class="auth-tabs">
+                            <button type="button" class="auth-tab active" data-auth-tab="login">Sign In</button>
+                            <button type="button" class="auth-tab" data-auth-tab="register">Sign Up</button>
+                        </div>
+
+                        <form id="loginForm" class="auth-form">
+                            <label class="auth-field">
+                                <span>Email</span>
+                                <input type="email" name="email" placeholder="you@example.com" required>
+                            </label>
+                            <label class="auth-field">
+                                <span>Password</span>
+                                <input type="password" name="password" placeholder="Enter password" required>
+                            </label>
+                            <button type="submit" class="btn btn-primary auth-submit-btn">Continue</button>
+                        </form>
+
+                        <form id="registerForm" class="auth-form auth-form-hidden">
+                            <label class="auth-field">
+                                <span>Full Name</span>
+                                <input type="text" name="name" placeholder="Your name" required>
+                            </label>
+                            <label class="auth-field">
+                                <span>Email</span>
+                                <input type="email" name="email" placeholder="you@example.com" required>
+                            </label>
+                            <label class="auth-field">
+                                <span>Password</span>
+                                <input type="password" name="password" placeholder="At least 6 characters" required>
+                            </label>
+                            <button type="submit" class="btn btn-primary auth-submit-btn">Create account</button>
+                        </form>
+
+                        <p class="auth-policy-copy">
+                            Your account keeps scan history and reports private to you.
+                        </p>
+                    </div>
+
+                    <div class="auth-divider"><span>or</span></div>
+
+                    <div class="auth-options">
+                        <button type="button" class="social-auth-btn social-facebook" data-provider="facebook">
+                            <span class="social-icon"><i class="fab fa-facebook-f"></i></span>
+                            <span>Continue with Facebook</span>
+                            {% if not oauth_providers.facebook %}<small>Setup required</small>{% endif %}
+                        </button>
+                        <button type="button" class="social-auth-btn social-google" data-provider="google">
+                            <span class="social-icon"><i class="fab fa-google"></i></span>
+                            <span>Continue with Google</span>
+                            {% if not oauth_providers.google %}<small>Setup required</small>{% endif %}
+                        </button>
+                        <button type="button" class="social-auth-btn social-email-trigger" data-auth-tab-target="login">
+                            <span class="social-icon"><i class="far fa-envelope"></i></span>
+                            <span>Continue with email</span>
+                        </button>
+                        <button type="button" class="btn btn-light auth-skip-btn" id="skipAuthBtn">Skip for now</button>
+                        <div class="auth-social-note">
+                            Google and Facebook require valid backend credentials and callback URLs.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-card" id="authProfilePanel" {% if not auth_user %}style="display:none;"{% endif %}>
+                    <div class="profile-summary">
+                        <div class="profile-avatar" id="profileAvatar">{{ auth_user.name[:1]|upper if auth_user else "P" }}</div>
+                        <div>
+                            <h3 id="profileName">{{ auth_user.name if auth_user else "PlantAI User" }}</h3>
+                            <p id="profileEmail">{{ auth_user.email if auth_user else "" }}</p>
+                        </div>
+                    </div>
+                    <div class="profile-meta">
+                        <div>
+                            <span class="meta-label">Provider</span>
+                            <strong id="profileProvider">{{ auth_user.auth_provider if auth_user else "password" }}</strong>
+                        </div>
+                        <div>
+                            <span class="meta-label">Status</span>
+                            <strong>Ready</strong>
+                        </div>
+                    </div>
+                    <div class="profile-actions">
+                        <button type="button" class="btn btn-primary" id="continueToAppBtn">
+                            <i class="fas fa-arrow-right"></i> Continue to PlantAI
+                        </button>
+                        <button type="button" class="btn btn-danger" id="logoutBtn">
+                            <i class="fas fa-right-from-bracket"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

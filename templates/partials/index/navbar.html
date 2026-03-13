@@ -1,0 +1,31 @@
+<nav class="navbar">
+    <div class="navbar-container">
+        <div class="navbar-brand">
+            <i class="fas fa-leaf"></i>
+            <h1>PlantAI</h1>
+        </div>
+        <div class="navbar-menu">
+            <a href="#detection" class="nav-link active" data-view="detection">Detection</a>
+            <a href="#features" class="nav-link" data-view="features">Dashboard</a>
+            <a href="#tools" class="nav-link" data-view="tools">Tools</a>
+            <a href="#field-intel" class="nav-link" data-view="field">Field AI</a>
+            <a href="#history-dashboard" class="nav-link" data-view="history">History</a>
+            <a href="#literature" class="nav-link" data-view="literature">Literature</a>
+            <a href="/requirements" class="nav-link">Requirements</a>
+        </div>
+        <div class="auth-nav">
+            <button type="button" class="btn btn-ghost auth-trigger" id="authTriggerBtn">
+                {% if auth_user %}
+                <span class="auth-avatar">{{ auth_user.name[:1]|upper }}</span>
+                <span class="auth-trigger-text">{{ auth_user.name }}</span>
+                {% else %}
+                <i class="fas fa-user-circle"></i>
+                <span class="auth-trigger-text">Login / Register</span>
+                {% endif %}
+            </button>
+        </div>
+        <div class="navbar-toggle">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>

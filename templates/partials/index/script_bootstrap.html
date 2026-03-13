@@ -1,0 +1,13 @@
+<script>
+    window.PLANTAI_BOOTSTRAP = {
+        authUser: {{ auth_user | default(None) | tojson }},
+        oauthProviders: {{ oauth_providers | default({}) | tojson }},
+        diagnosis: {
+            disease: {{ disease | default('Unknown') | tojson }},
+            severity: {{ severity | default('None') | tojson }},
+            confidence: {{ confidence | default(0) | tojson }},
+            risk_note: {{ risk_reason | default('') | tojson }}
+        }
+    };
+</script>
+<script src="/static/js/index.js"></script>

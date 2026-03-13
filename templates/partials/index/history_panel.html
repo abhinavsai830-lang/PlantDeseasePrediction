@@ -1,0 +1,77 @@
+<section id="history-dashboard" class="history-section page-panel is-hidden" data-view-panel="history">
+    <div class="section-header">
+        <h2><i class="fas fa-chart-line"></i> Farmer History Dashboard</h2>
+    </div>
+    <div class="history-grid">
+        <div class="card history-card">
+            <div class="history-kpis">
+                <div class="metric">
+                    <span class="metric-label">Total Scans (30d)</span>
+                    <span id="histTotalScans" class="metric-value">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Scans (7d)</span>
+                    <span id="histScans7d" class="metric-value">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Repeat Alert</span>
+                    <span id="histRepeatAlert" class="metric-value">None</span>
+                </div>
+            </div>
+            <div class="history-actions">
+                <input type="password" id="adminTokenInput" class="history-select" placeholder="Admin token (optional)">
+                <select id="historyRangeSelect" class="history-select" aria-label="History time range">
+                    <option value="7">Last 7 days</option>
+                    <option value="30" selected>Last 30 days</option>
+                    <option value="90">Last 90 days</option>
+                </select>
+                <button type="button" id="refreshHistoryBtn" class="btn btn-secondary">
+                    <i class="fas fa-rotate"></i> Refresh History
+                </button>
+                <button type="button" id="exportHistoryCsvBtn" class="btn btn-secondary">
+                    <i class="fas fa-file-csv"></i> Export CSV
+                </button>
+                <button type="button" id="exportHistoryPdfBtn" class="btn btn-secondary">
+                    <i class="fas fa-file-pdf"></i> Export PDF
+                </button>
+                <button type="button" id="shareHistoryCsvBtn" class="btn btn-secondary">
+                    <i class="fas fa-link"></i> Share CSV Link
+                </button>
+                <button type="button" id="shareHistoryPdfBtn" class="btn btn-secondary">
+                    <i class="fas fa-share-nodes"></i> Share PDF Link
+                </button>
+                <button type="button" id="openShareCenterBtn" class="btn btn-secondary">
+                    <i class="fas fa-paper-plane"></i> Share Center
+                </button>
+            </div>
+            <div class="share-box">
+                <input type="text" id="historyShareLink" class="share-input" readonly placeholder="Generated share link will appear here">
+                <button type="button" id="copyShareLinkBtn" class="btn btn-secondary">Copy</button>
+                <button type="button" id="showShareQrBtn" class="btn btn-secondary">Show QR</button>
+                <button type="button" id="shareWhatsappBtn" class="btn btn-secondary">WhatsApp</button>
+            </div>
+            <div id="shareQrWrap" class="share-qr-wrap" style="display:none;">
+                <img id="shareQrImage" class="share-qr-image" alt="Share QR code">
+            </div>
+        </div>
+
+        <div class="card history-card">
+            <h4>Severity Distribution</h4>
+            <div id="severityBars" class="severity-bars"></div>
+        </div>
+
+        <div class="card history-card">
+            <h4>Top Diseases</h4>
+            <div id="topDiseasesList" class="top-diseases-list">
+                <p class="muted">No history yet.</p>
+            </div>
+        </div>
+
+        <div class="card history-card">
+            <h4>Recent Scans</h4>
+            <div id="recentScansList" class="recent-scans-list">
+                <p class="muted">No recent scans yet.</p>
+            </div>
+        </div>
+    </div>
+</section>

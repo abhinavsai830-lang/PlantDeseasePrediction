@@ -1,0 +1,85 @@
+<div id="detection" class="detection-area page-panel" data-view-panel="detection">
+    <div id="upload" class="detection-tab active">
+        <div class="card input-card">
+            <div class="card-header">
+                <h3><i class="fas fa-image"></i> Upload Leaf Image</h3>
+                <p>Select an image from your device or drag and drop</p>
+            </div>
+            <form action="/predict" method="post" enctype="multipart/form-data" class="upload-form">
+                <input type="hidden" id="userLatInput" name="user_lat">
+                <input type="hidden" id="userLonInput" name="user_lon">
+                <input type="hidden" id="userTempInput" name="user_temp">
+                <input type="hidden" id="userHumidityInput" name="user_humidity">
+                <input type="hidden" id="userPrecipitationInput" name="user_precipitation">
+                <input type="hidden" id="userLocationInput" name="user_location">
+                <input type="hidden" id="deviceIdInput" name="device_id">
+                <div class="file-input-wrapper">
+                    <input type="file" name="file" accept="image/*" required id="fileInput" class="file-input">
+                    <label for="fileInput" class="file-label">
+                        <div class="file-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="file-text">
+                            <p class="primary-text">Click to upload or drag and drop</p>
+                            <p class="secondary-text">PNG, JPG, GIF up to 10MB</p>
+                        </div>
+                    </label>
+                </div>
+                <div id="preview-container" style="display:none;">
+                    <img id="preview" class="preview-image" alt="Preview">
+                    <button type="button" class="btn-remove" onclick="removePreview();">
+                        <i class="fas fa-times"></i> Remove
+                    </button>
+                </div>
+                <button type="submit" class="btn btn-primary btn-large">
+                    <i class="fas fa-search"></i> Analyze Image
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="webcam" class="detection-tab">
+        <div class="card input-card">
+            <div class="card-header">
+                <h3><i class="fas fa-camera"></i> Capture from Webcam</h3>
+                <p>Take a photo and get instant disease diagnosis</p>
+            </div>
+            <div id="webcam-status" class="webcam-status" style="display:none;"></div>
+            <div class="webcam-container">
+                <video id="webcamVideo" class="video-feed" autoplay playsinline muted></video>
+                <div class="webcam-controls">
+                    <button type="button" id="captureBtn" class="btn btn-primary btn-large">
+                        <i class="fas fa-camera"></i> Capture & Predict
+                    </button>
+                </div>
+                <canvas id="webcamCanvas" style="display:none;"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div id="live" class="detection-tab">
+        <div class="card input-card">
+            <div class="card-header">
+                <h3><i class="fas fa-video"></i> Live Disease Detection</h3>
+                <p>Real-time continuous detection from your webcam</p>
+            </div>
+            <div id="live-status" class="webcam-status" style="display:none;"></div>
+            <div class="live-container">
+                <div class="video-wrapper">
+                    <video id="liveVideo" class="video-feed" autoplay playsinline muted></video>
+                </div>
+                <div class="live-controls">
+                    <button type="button" id="startBtn" class="btn btn-success btn-large">
+                        <i class="fas fa-play"></i> Start Detection
+                    </button>
+                    <button type="button" id="stopBtn" class="btn btn-danger btn-large" style="display:none;">
+                        <i class="fas fa-stop"></i> Stop Detection
+                    </button>
+                </div>
+                <div class="output-wrapper">
+                    <img id="liveOutput" class="output-image" style="display:none;" alt="Detection output">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

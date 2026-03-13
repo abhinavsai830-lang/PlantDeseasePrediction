@@ -1,0 +1,51 @@
+<section id="field-intel" class="field-intelligence page-panel is-hidden" data-view-panel="field">
+    <div class="section-header">
+        <h2><i class="fas fa-location-dot"></i> Smart Field Intelligence</h2>
+    </div>
+    <div class="field-grid">
+        <div class="card field-card">
+            <div class="field-card-head">
+                <h3><i class="fas fa-cloud-sun"></i> Location & Temperature</h3>
+                <button type="button" id="detectLocationBtn" class="btn btn-secondary">
+                    <i class="fas fa-crosshairs"></i> Detect Location
+                </button>
+            </div>
+            <div id="fieldStatus" class="field-status">Tap Detect Location to load weather, outbreak, and nearby store insights.</div>
+            <div class="field-metrics">
+                <div class="metric">
+                    <span class="metric-label">Location</span>
+                    <span id="locationLabel" class="metric-value">Unavailable</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Temperature</span>
+                    <span id="tempLabel" class="metric-value">--</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Humidity</span>
+                    <span id="humidityLabel" class="metric-value">--</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Rainfall</span>
+                    <span id="precipitationLabel" class="metric-value">--</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Environment Impact</span>
+                    <span id="riskLabel" class="metric-value">Pending</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Local Outbreak</span>
+                    <span id="hotspotLabel" class="metric-value">Pending</span>
+                </div>
+            </div>
+        </div>
+        <div class="card field-card">
+            <div class="field-card-head">
+                <h3><i class="fas fa-store"></i> Nearest Crop-Care Stores</h3>
+            </div>
+            <div id="storesList" class="stores-list">
+                <p class="muted">Detect location to load nearby stores for treatment support.</p>
+            </div>
+            <div id="hotspotPanel" class="hotspot-panel muted">No local alert data yet.</div>
+        </div>
+    </div>
+</section>

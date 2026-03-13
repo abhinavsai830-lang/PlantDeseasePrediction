@@ -1,0 +1,90 @@
+<nav class="mobile-dock" id="mobileDock">
+    <button type="button" class="dock-item active" data-view="detection"><i class="fas fa-camera"></i><span>Detect</span></button>
+    <button type="button" class="dock-item" data-view="features"><i class="fas fa-seedling"></i><span>Crops</span></button>
+    <button type="button" class="dock-item" data-view="tools"><i class="fas fa-calculator"></i><span>Tools</span></button>
+    <button type="button" class="dock-item" data-view="field"><i class="fas fa-cloud-sun"></i><span>Field</span></button>
+    <button type="button" class="dock-item" data-view="history"><i class="fas fa-chart-line"></i><span>History</span></button>
+    <button type="button" class="dock-item" data-view="literature"><i class="fas fa-book-open"></i><span>Library</span></button>
+</nav>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-content">
+            <p>&copy; 2026 PlantAI - AI Crop Disease Detection System</p>
+        </div>
+        <div class="footer-links">
+            <a href="/requirements">System Requirements</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </div>
+    </div>
+</footer>
+
+<button class="chat-toggle" id="chatToggle" type="button" aria-label="Open AI Crop Assistant">
+    <i class="fas fa-comments"></i>
+</button>
+
+<section class="chat-widget" id="chatWidget">
+    <div class="chat-header">
+        <div>
+            <h4>AI Crop Assistant</h4>
+            <p>Live Q&A for diagnosis explanation</p>
+        </div>
+        <select id="chatLangSelect" class="chat-lang" aria-label="Select chat language">
+            <option value="en">EN</option>
+            <option value="hi">HI</option>
+        </select>
+        <button type="button" id="chatClose" class="chat-close" aria-label="Close chat">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+        <div class="chat-msg bot">
+            Ask about cause, treatment, prevention, severity, weather impact, or next steps.
+        </div>
+    </div>
+    <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" placeholder="Type your question..." autocomplete="off" required>
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-paper-plane"></i>
+        </button>
+    </form>
+</section>
+
+<div id="shareCenterModal" class="modal-overlay" style="display:none;">
+    <div class="modal-card">
+        <div class="modal-head">
+            <h4>Share Center</h4>
+            <button type="button" id="closeShareCenterBtn" class="chat-close" aria-label="Close share center">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="share-center-controls">
+                <select id="shareKindSelect" class="history-select" aria-label="Export kind">
+                    <option value="csv">CSV</option>
+                    <option value="pdf">PDF</option>
+                </select>
+                <button type="button" id="generateShareCenterLinkBtn" class="btn btn-primary">Generate Link</button>
+            </div>
+            <label class="quick-share-toggle">
+                <input type="checkbox" id="autoShareModeToggle" checked>
+                One-tap mode: auto-generate link and open channel
+            </label>
+            <div class="share-box">
+                <input type="text" id="shareCenterLink" class="share-input" readonly placeholder="Generate a link first">
+                <button type="button" id="shareCenterCopyBtn" class="btn btn-secondary">Copy</button>
+                <button type="button" id="shareCenterQrBtn" class="btn btn-secondary">QR</button>
+            </div>
+            <div class="channel-grid">
+                <button type="button" id="shareCenterWhatsappBtn" class="btn btn-secondary"><i class="fab fa-whatsapp"></i> WhatsApp</button>
+                <button type="button" id="shareCenterTelegramBtn" class="btn btn-secondary"><i class="fab fa-telegram"></i> Telegram</button>
+                <button type="button" id="shareCenterEmailBtn" class="btn btn-secondary"><i class="fas fa-envelope"></i> Email</button>
+                <button type="button" id="shareCenterSmsBtn" class="btn btn-secondary"><i class="fas fa-sms"></i> SMS</button>
+            </div>
+            <div id="shareCenterQrWrap" class="share-qr-wrap" style="display:none;">
+                <img id="shareCenterQrImage" class="share-qr-image" alt="Share center QR code">
+            </div>
+        </div>
+    </div>
+</div>
